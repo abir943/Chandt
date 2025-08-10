@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title class="titleText">CHAND VIP Bot </title>
+    <link rel="icon" type="image/x-icon" href="https://i.ibb.co/mrgVQwVY/Whats-App-Image-2024-08-17-at-06-30-35-451c2c45-modified.png&s=10">
+
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --vip-gradient: linear-gradient(135deg, #ffd700 0%, #ffb347 50%, #ff6b35 100%);
+            --premium-gradient: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+            --diamond-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --neon-blue: #00d4ff;
+            --neon-pink: #ff006e;
+            --neon-green: #39ff14;
+            --neon-purple: #bf00ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: linear-gradient(145deg, #1a1a2e, #16213e);
+            --card-hover: linear-gradient(145deg, #242b3d, #1f2937);
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #2d3748;
+            --success-color: #00ff88;
+            --warning-color: #ffb347;
+            --error-color: #ff4757;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.4);
+            --shadow-neon: 0 0 20px rgba(0, 212, 255, 0.5);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+        }
+
+        /* Enhanced Background Animation */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                linear-gradient(45deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        .background-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 49%, rgba(0, 212, 255, 0.03) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(255, 0, 110, 0.03) 50%, transparent 51%);
+            background-size: 40px 40px;
+            animation: gridMove 10s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        /* VIP Badge */
+        .vip-badge {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--vip-gradient);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            font-family: 'Orbitron', monospace;
+            z-index: 1002;
+            box-shadow: var(--shadow-neon);
+            animation: vipPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes vipPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+        }
+
+        /* Enhanced Header */
+        .header {
+            position: relative;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-medium);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.05) 50%, transparent 51%);
+            background-size: 20px 20px;
+            border-radius: inherit;
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-avatar {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            box-shadow: 
+                var(--shadow-medium),
+                0 0 30px rgba(0, 212, 255, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-blue);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: var(--success-color);
+            border: 4px solid var(--text-primary);
+            border-radius: 50%;
+        }
+
+        .profile-info h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b35 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .profile-info .bio {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            transform: translateY(-3px);
+            box-shadow: 
+                var(--shadow-soft),
+                0 0 20px rgba(0, 212, 255, 0.3);
+            border-color: var(--neon-blue);
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Enhanced Navigation */
+        .nav-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--vip-gradient);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                var(--shadow-medium),
+                0 0 20px rgba(255, 215, 0, 0.4);
+            transition: var(--transition);
+        }
+
+        .nav-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 
+                var(--shadow-medium),
+                0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: #000;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 3px;
+            background: #000;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-toggle span::before { top: -8px; }
+        .nav-toggle span::after { top: 8px; }
+
+        .nav-toggle.active span { background: transparent; }
+        .nav-toggle.active span::before { transform: rotate(45deg); top: 0; }
+        .nav-toggle.active span::after { transform: rotate(-45deg); top: 0; }
+
+        /* Enhanced Overlay Menu */
+        .overlay-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(30px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-content {
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .menu-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: var(--vip-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .menu-btn {
+            padding: 1.5rem 2.5rem;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .menu-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--neon-blue);
+            transform: translateY(-3px);
+            box-shadow: 
+                var(--shadow-soft),
+                0 0 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .menu-btn:hover::before {
+            left: 0;
+        }
+
+        /* Enhanced Cards */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--vip-gradient);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.02) 50%, transparent 51%);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            background: var(--card-hover);
+            transform: translateY(-8px);
+            box-shadow: 
+                var(--shadow-medium),
+                0 0 30px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Form Styles */
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 
+                0 0 0 3px rgba(0, 212, 255, 0.1),
+                0 0 20px rgba(0, 212, 255, 0.2);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05));
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        /* Enhanced Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .btn-primary {
+            background: var(--vip-gradient);
+            color: #000;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                var(--shadow-soft),
+                0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-gradient);
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 119, 198, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                var(--shadow-medium),
+                0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Enhanced Status Messages */
+        .status-message {
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            backdrop-filter: blur(20px);
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .status-success {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--success-color);
+            color: var(--success-color);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .status-error {
+            background: rgba(255, 71, 87, 0.1);
+            border-color: var(--error-color);
+            color: var(--error-color);
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.2);
+        }
+
+        .status-warning {
+            background: rgba(255, 179, 71, 0.1);
+            border-color: var(--warning-color);
+            color: var(--warning-color);
+            box-shadow: 0 0 20px rgba(255, 179, 71, 0.2);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Command Grid */
+        .command-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .command-item {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-gradient);
+        }
+
+        .command-item:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05));
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 
+                var(--shadow-soft),
+                0 0 25px rgba(0, 212, 255, 0.2);
+        }
+
+        .command-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .command-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .command-meta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            background: linear-gradient(145deg, rgba(102, 126, 234, 0.3), rgba(102, 126, 234, 0.2));
+            color: #000000;
+            font-weight: 500;
+        }
+
+        /* Enhanced User Grid */
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .user-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--premium-gradient);
+        }
+
+        .user-card:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05));
+            transform: translateY(-5px);
+            border-color: var(--neon-pink);
+            box-shadow: 
+                var(--shadow-soft),
+                00 25px rgba(255, 0, 110, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .user-avatar:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .user-details h4 {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .user-details p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0.25rem 0;
+        }
+
+        /* Tutorial Styles */
+        .tutorial-step {
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border-radius: var(--border-radius);
+            border-left: 6px solid var(--neon-blue);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tutorial-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 49%, rgba(0, 212, 255, 0.02) 50%, transparent 51%);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .tutorial-step h3 {
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .tutorial-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+            box-shadow: 
+                var(--shadow-soft),
+                0 0 20px rgba(0, 212, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .tutorial-image:hover {
+            transform: scale(1.02);
+            box-shadow: 
+                var(--shadow-medium),
+                0 0 30px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--neon-blue);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-info h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .command-grid,
+            .user-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vip-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .nav-toggle {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* Premium Effects */
+        .premium-glow {
+            animation: premiumGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes premiumGlow {
+            0%, 100% {
+                box-shadow: 
+                    var(--shadow-soft),
+                    0 0 20px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    var(--shadow-medium),
+                    0 0 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    <div class="background-animation"></div>
+
+    <!-- VIP Badge -->
+    <div class="vip-badge">
+        <i class="fas fa-crown"></i> ATF TEAM V1
+    </div>
+
+    <!-- Navigation Toggle -->
+    <button class="nav-toggle" id="navToggle">
+        <span></span>
+    </button>
+
+    <!-- Overlay Menu -->
+    <div class="overlay-menu" id="overlayMenu">
+        <div class="menu-content">
+            <h2 class="menu-title">
+                <i class="fas fa-gem"></i> CHAND TRICKER
+            </h2>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showSection('create')">
+                    <i class="fas fa-robot"></i> Create  Bot
+                </button>
+                <button class="menu-btn" onclick="showSection('tutorial')">
+                    <i class="fas fa-graduation-cap"></i> VIP Tutorial
+                </button>
+                <button class="menu-btn" onclick="showSection('commands')">
+                    <i class="fas fa-terminal"></i> All Commands
+                </button>
+                <button class="menu-btn" onclick="showSection('online')">
+                    <i class="fas fa-users"></i> ATF Bots Online
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="profile-section">
+                <div class="profile-avatar premium-glow">
+                    <img src="https://i.ibb.co/mrgVQwVY/Whats-App-Image-2024-08-17-at-06-30-35-451c2c45-modified.png" alt="Profile">
+                    <div class="status-indicator"></div>
+                </div>
+                <div class="profile-info">
+                    <h1>
+                        <i class="fas fa-crown"></i> CHAND TRICKER
+                    </h1>
+                    <p class="bio">
+                        🌟 Welcome to the Ultimate VIP Bot Creator Experience! 🌟<br>
+                        Create ATF Facebook bots with premium features and advanced capabilities.<br>
+                        ⚠️ Use dummy accounts for optimal security and performance.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/@chandtricker" class="social-btn">
+                            <i class="fab fa-youtube"></i>
+ YOUTUBE
+                        </a>
+                        <a href="https://www.facebook.com/CH4ND.TRICKER" class="social-btn">
+                            <i class="fab fa-facebook"></i> FACEBOOK
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VaZrEGYIN9ih4PxcFQ33" class="social-btn">
+                            <i class="fab fa-whatsapp"></i> WHATSAPP
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Create Bot Section -->
+        <section id="createSection" class="content-section active">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-robot"></i> Create Your ATF Bot
+                </h2>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-key"></i> Facebook AppState (Premium)
+                    </label>
+                    <textarea class="form-textarea" id="appState" placeholder="Paste your Facebook AppState here for bot access..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i> VIP Username
+                    </label>
+                    <input type="text" class="form-input" id="username" placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Secure Password
+                    </label>
+                    <input type="password" class="form-input" id="password" placeholder="Enter your secure password">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-signature"></i> Elite Bot Name
+                    </label>
+                    <input type="text" class="form-input" id="botName" placeholder="e.g., CHAND">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-hashtag"></i> Command Prefix
+                    </label>
+                    <input type="text" class="form-input" id="botPrefix" placeholder="e.g., ! or . or /">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-crown"></i> Admin ID (VIP)
+                    </label>
+                    <input type="text" class="form-input" id="botAdmin" placeholder="Your Facebook ID for admin access">
+                </div>
+
+                <div id="createStatus" class="status-message hidden"></div>
+
+                <button class="btn btn-primary" id="createBtn" onclick="createBot()">
+                    <i class="fas fa-rocket"></i> Create bot
+                </button>
+
+                <p style="margin-top: 1.5rem; text-align: center; color: var(--text-muted);">
+                    Already have a bot? 
+                    <a href="#" style="color: var(--neon-blue); font-weight: 600;" onclick="showSection('login')">LOGIN BOT </a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="loginSection" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-sign-in-alt"></i>  Bot Access
+                </h2>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i>  Username
+                    </label>
+                    <input type="text" class="form-input" id="lUsername" placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Secure Password
+                    </label>
+                    <input type="password" class="form-input" id="lPassword" placeholder="Enter your secure password">
+                </div>
+
+                <div id="loginStatus" class="status-message hidden"></div>
+
+                <button class="btn btn-primary" id="loginBtn" onclick="login()">
+                    <i class="fas fa-key"></i> Access Elite Dashboard
+                </button>
+
+                <p style="margin-top: 1.5rem; text-align: center; color: var(--text-muted);">
+                    Need access? 
+                    <a href="#" style="color: var(--neon-blue); font-weight: 600;" onclick="showSection('create')">Create Bot</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Commands Section -->
+        <section id="commandsSection" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-terminal"></i> All Command list
+                </h2>
+                <div id="commandsList" class="command-grid">
+                    <!-- Commands will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Elite Bots Network Section -->
+        <section id="onlineSection" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-users"></i> CHAND Bots Network
+                </h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="background: var(--premium-gradient); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 119, 198, 0.3); box-shadow: 0 0 30px rgba(255, 119, 198, 0.3); display: inline-block; min-width: 200px;">
+                        <div style="font-size: 3rem; font-weight: 800; font-family: 'Orbitron', monospace; margin-bottom: 0.5rem;" id="totalOnlineBots">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div style="font-weight: 600; font-size: 1.2rem; color: var(--text-primary);">Total Online Bots</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            <i class="fas fa-circle" style="color: var(--neon-green); animation: pulse 2s infinite;"></i>
+                            Live Status
+                        </div>
+                    </div>
+                </div>
+                <div id="onlineList" class="user-grid">
+                    <!-- Online bots will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorial Section -->
+        <section id="tutorialSection" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-graduation-cap"></i>  AppState Extraction Guide
+                </h2>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-download"></i> Step 1: Install Kiwi Browser</h3>
+                    <p>Download the Kiwi Browser from Play Store for enhanced compatibility and security.</p>
+                    <img src="https://i.imgur.com/nGA8oLY.jpeg" alt="Step 1" class="tutorial-image">
+                </div>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-file-download"></i> Step 2: Get C3C Extension</h3>
+                    <p>Download the elite C3C FBState exporter extension for secure AppState extraction.</p>
+                    <a href="https://github.com/c3cbot/c3c-fbstate/archive/refs/tags/1.5.zip" class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Download Extension
+                    </a>
+                    <img src="https://i.imgur.com/eYj6Sdt.jpeg" alt="Step 2" class="tutorial-image">
+                </div>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-cogs"></i> Step 3: Configure Browser</h3>
+                    <p>Open Kiwi Browser and access the advanced menu for extension installation.</p>
+                    <img src="https://i.imgur.com/9JL92Hi.jpeg" alt="Step 3" class="tutorial-image">
+                </div>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-puzzle-piece"></i> Step 4: Install Extension</h3>
+                    <p>Navigate to Extensions → Add from .zip/.crx/.user.js → Select downloaded file.</p>
+                    <img src="https://i.imgur.com/awuxfJq.jpeg" alt="Step 4" class="tutorial-image">
+                </div>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-sign-in-alt"></i> Step 5: Elite Login</h3>
+                    <p>Access facebook.com and login with your dummy account for maximum security.</p>
+                    <img src="https://i.imgur.com/WvzpLp3.jpeg" alt="Step 5" class="tutorial-image">
+                </div>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-magic"></i> Step 6: Extract AppState</h3>
+                    <p>Access menu → C3C FBState Utility → Copy to Clipboard for instant extraction.</p>
+                    <img src="https://i.imgur.com/kVyOOOi.jpeg" alt="Step 6" class="tutorial-image">
+                </div>
+
+                <script>
+                    // Fetch and display online bot count
+                    async function updateOnlineBots() {
+                        try {
+                            const response = await fetch('/online-bots');
+                            const data = await response.json();
+                            document.getElementById('onlineBots').textContent = data.onlineBots;
+                            document.getElementById('totalOnlineBots').textContent = data.onlineBots; // Update total online bots
+                        } catch (error) {
+                            console.error('Error fetching online bots:', error);
+                            document.getElementById('onlineBots').textContent = '0';
+                            document.getElementById('totalOnlineBots').textContent = '0'; // Update total online bots in case of error
+                        }
+                    }
+
+                    // Update online bot count every 30 seconds
+                    updateOnlineBots();
+                    setInterval(updateOnlineBots, 30000);
+                </script>
+
+                <div class="tutorial-step">
+                    <h3><i class="fas fa-rocket"></i> Final Step: Launch Elite Bot</h3>
+                    <p>Paste your AppState in the Elite Bot Creator and configure your bot settings. Your bot will dominate group chats with advanced features!</p>
+                    <img src="https://i.imgur.com/YAEtSp5.jpeg" alt="Final Step" class="tutorial-image">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Background Music -->
+    <audio class="play-background" autoplay loop>
+        <source src="ipagpatawadmo.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Particles.js configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: ['#00d4ff', '#ff006e', '#39ff14', '#ffd700'] },
+                shape: { type: 'circle' },
+                opacity: { value: 0.6, random: true },
+                size: { value: 3, random: true },
+                line_linked: { 
+                    enable: true, 
+                    distance: 150, 
+                    color: '#00d4ff', 
+                    opacity: 0.4, 
+                    width: 1 
+                },
+                move: { 
+                    enable: true, 
+                    speed: 2, 
+                    direction: 'none', 
+                    random: true, 
+                    out_mode: 'out' 
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { 
+                    onhover: { enable: true, mode: 'repulse' }, 
+                    onclick: { enable: true, mode: 'push' } 
+                }
+            },
+            retina_detect: true
+        });
+
+        // Navigation functionality
+        const navToggle = document.getElementById('navToggle');
+        const overlayMenu = document.getElementById('overlayMenu');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            overlayMenu.style.display = overlayMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Close menu when clicking outside
+        overlayMenu.addEventListener('click', (e) => {
+            if (e.target === overlayMenu) {
+                navToggle.classList.remove('active');
+                overlayMenu.style.display = 'none';
+            }
+        });
+
+        // Section management
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + 'Section');
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update title
+            const titles = {
+                'create': 'Create Bot',
+                'login': ' Access',
+                'tutorial': 'Tutorial',
+                'commands': 'Commands',
+                'online': 'Online bots'
+            };
+            document.querySelector('.titleText').textContent = titles[sectionName] || 'CHAND Bot Creator';
+
+            // Close menu
+            navToggle.classList.remove('active');
+            overlayMenu.style.display = 'none';
+        }
+
+        // Background music with user interaction
+        const backgroundMusic = document.querySelector(".play-background");
+
+        // Enhanced Sweet Alert welcome message
+        Swal.fire({
+            title: '🌟Welcome to CHAND BOT🌟',
+            html: `
+                <div style="text-align: center;">
+                    <i class="fas fa-crown" style="font-size: 3rem; color: #ffd700; margin-bottom: 1rem; animation: pulse 2s infinite;"></i>
+                    <h3 style="color: #00d4ff; margin-bottom: 1rem;">CHAND Bot Creation Platform</h3>
+                    <p style="color: white;">Experience  bot creation with advanced features, enhanced security, and elite support!</p>
+                    <div style="margin-top: 1rem;">
+                        <span style="background: linear-gradient(135deg, #ffd700, #ff6b35); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold;">🚀 New Features Unlocked 🚀</span>
+                    </div>
+                </div>
+            `,
+            icon: 'info',
+            background: 'linear-gradient(145deg, #1a1a2e, #16213e)',
+            color: 'white',
+            confirmButtonColor: '#ffd700',
+            confirmButtonText: '<i class="fa fa-rocket"></i> Enter Zone',
+            showClass: {
+                popup: 'animate__animated animate__fadeInDown'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+            }
+        }).then(() => {
+            backgroundMusic.play().catch(() => {
+                console.log('Autoplay prevented - mode activated silently');
+            });
+        });
+
+        // API Functions with enhanced feedback
+        async function createBot() {
+            const appstate = document.getElementById('appState').value;
+            const botname = document.getElementById('botName').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const botPrefix = document.getElementById('botPrefix').value;
+            const botAdmin = document.getElementById('botAdmin').value;
+
+            const createBtn = document.getElementById('createBtn');
+            const statusDiv = document.getElementById('createStatus');
+
+            // Enhanced loading state
+            createBtn.disabled = true;
+            createBtn.innerHTML = '<span class="loading"></span> Launching Elite Bot...';
+
+            // Enhanced validation
+            if (!appstate) {
+                showStatus('createStatus', '🔑 AppState is required for  access!', 'error');
+                resetButton('createBtn', '<i class="fas fa-rocket"></i> Launch Elite Bot');
+                return;
+            }
+
+            if (!username || !password) {
+                showStatus('createStatus', '👤  credentials are required for elite access!', 'error');
+                resetButton('createBtn', '<i class="fas fa-rocket"></i> Launch Elite Bot');
+                return;
+            }
+
+            try {
+                const response = await fetch('/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        appstate, botname, botprefix: botPrefix,
+                        botadmin: botAdmin, username, password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.data) {
+                    showStatus('createStatus', '🚀 Elite bot launched successfully! Redirecting to dashboard...', 'success');
+                    setTimeout(() => {
+                        window.location.href = `/profile?botid=${data.botid}&token=${data.token}`;
+                    }, 2000);
+                } else if (data.error) {
+                    showStatus('createStatus', `❌ ${data.error}`, 'error');
+                    resetButton('createBtn', '<i class="fas fa-rocket"></i> Launch Elite Bot');
+                }
+            } catch (error) {
+                showStatus('createStatus', '⚠️ Network error occurred. Please try again.', 'error');
+                resetButton('createBtn', '<i class="fas fa-rocket"></i> Launch Elite Bot');
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('lUsername').value;
+            const password = document.getElementById('lPassword').value;
+
+            const loginBtn = document.getElementById('loginBtn');
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading"></span> Accessing ...';
+
+            if (!username || !password) {
+                showStatus('loginStatus', '🔐 credentials are required for elite access!', 'error');
+                resetButton('loginBtn', '<i class="fas fa-key"></i> Access Elite Dashboard');
+                return;
+            }
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.token) {
+                    showStatus('loginStatus', '✨  access granted! Welcome to dashboard...', 'success');
+                    setTimeout(() => {
+                        window.location.href = `/profile?botid=${data.botid}&token=${data.token}`;
+                    }, 2000);
+                } else if (data.error) {
+                    showStatus('loginStatus', `❌ ${data.error}`, 'error');
+                    resetButton('loginBtn', '<i class="fas fa-key"></i> Access Elite Dashboard');
+                }
+            } catch (error) {
+                showStatus('loginStatus', '⚠️ Network error occurred. Please try again.', 'error');
+                resetButton('loginBtn', '<i class="fas fa-key"></i> Access Elite Dashboard');
+            }
+        }
+
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.className = `status-message status-${type}`;
+            element.innerHTML = message;
+            element.classList.remove('hidden');
+        }
+
+        function resetButton(buttonId, originalText) {
+            const button = document.getElementById(buttonId);
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }
+
+        // Enhanced load commands
+        async function loadCommands() {
+            try {
+                const response = await fetch('/commands');
+                const commands = await response.json();
+                const commandsList = document.getElementById('commandsList');
+
+                commandsList.innerHTML = '';
+
+                const totalCommands = commands.length;
+                const usableCommands = commands.filter(cmd => 
+                    cmd.config.category !== 'system' && 
+                    cmd.config.category !== 'operator' && 
+                    [0, 1, 2].includes(cmd.config.permission)
+                ).length;
+
+                // Enhanced stats
+                const statsDiv = document.createElement('div');
+                statsDiv.style.gridColumn = '1 / -1';
+                statsDiv.style.textAlign = 'center';
+                statsDiv.style.marginBottom = '2rem';
+                statsDiv.innerHTML = `
+                    <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                        <div style="background: var(--vip-gradient); color: #000; padding: 1.5rem; border-radius: 16px; border: 2px solid rgba(255, 215, 0, 0.3); box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);">
+                            <div style="font-size: 2rem; font-weight: 800; font-family: 'Orbitron', monospace;">${totalCommands}</div>
+                            <div style="font-weight: 600;">ATF Commands</div>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 16px; border: 2px solid rgba(102, 126, 234, 0.3); box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);">
+                            <div style="font-size: 2rem; font-weight: 800; font-family: 'Orbitron', monospace;">${usableCommands}</div>
+                            <div style="font-weight: 600;">Premium Access</div>
+                        </div>
+                    </div>
+                `;
+                commandsList.appendChild(statsDiv);
+
+                commands.forEach(cmd => {
+                    const { name, description, permission, category, usages, credits } = cmd.config;
+
+                    if (category !== 'system' && category !== 'operator' && [0, 1, 2].includes(permission)) {
+                        const permissionText = permission === 0 ? 'Public' : permission === 1 ? 'Admin' : 'Elite';
+                        const permissionIcon = permission === 0 ? '👥' : permission === 1 ? '🛡️' : '👑';
+
+                        const commandItem = document.createElement('div');
+                        commandItem.className = 'command-item';
+                        commandItem.innerHTML = `
+                            <div class="command-name">
+                                <i class="fas fa-terminal"></i> ${name}
+                            </div>
+                            <div class="command-desc">${description || 'ATF command with premium features'}</div>
+                            <div class="command-meta">
+                                <span class="meta-tag" style="background: var(--accent-gradient);">${category}</span>
+                                <span class="meta-tag" style="background: var(--premium-gradient);">${permissionIcon} ${permissionText}</span>
+                                <span class="meta-tag" style="background: var(--vip-gradient); color: #000;">⭐ ${credits || 'CHAND TRICKER'}</span>
+                            </div>
+                            ${usages ? `<div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic;">Usage: ${usages}</div>` : ''}
+                        `;
+                        commandsList.appendChild(commandItem);
+                    }
+                });
+            } catch (error) {
+                document.getElementById('commandsList').innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--error-color); padding: 2rem;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <div>Error loading commands</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Enhanced load online users
+        async function loadOnlineUsers() {
+            try {
+                const response = await fetch('/info');
+                const users = await response.json();
+                const onlineList = document.getElementById('onlineList');
+                const totalOnlineBotsElement = document.getElementById('totalOnlineBots');
+
+                onlineList.innerHTML = '';
+
+                if (!users.length) {
+                    onlineList.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;">
+                            <i class="fas fa-robot" style="font-size: 3rem; margin-bottom: 1rem; color: var(--neon-blue);"></i>
+                            <div style="font-size: 1.2rem:No ATF bots are currently online</div>
+                            <div style="margin-top: 0.5rem; font-size: 0.9rem;">Be the first to launch your VIP bot!</div>
+                        </div>
+                    `;
+                    totalOnlineBotsElement.innerHTML = '0'; // Display 0 if no bots online
+                    return;
+                }
+
+                totalOnlineBotsElement.innerHTML = users.length; // Display the total number of online bots
+
+                users.forEach(user => {
+                    const userCard = document.createElement('div');
+                    userCard.className = 'user-card';
+                    userCard.innerHTML = `
+                        <div class="user-info">
+                            <img src="${user.thumbSrc}" alt="${user.name}" class="user-avatar">
+                            <div class="user-details">
+                                <h4><i class="fas fa-crown" style="color: var(--warning-color);"></i> ${user.name}</h4>
+                                <p><i class="fas fa-link"></i> ${user.profileUrl}</p>
+                                <p><i class="fas fa-clock"></i> Uptime: <span class="uptime" data-time="${user.time}">${formatTime(user.time)}</span></p>
+                                <p><i class="fas fa-star" style="color: var(--warning-color);"></i> Elite Status</p>
+                            </div>
+                        </div>
+                    `;
+                    onlineList.appendChild(userCard);
+                });
+
+                // Update timers every second
+                setInterval(() => {
+                    document.querySelectorAll('.uptime').forEach(element => {
+                        const currentTime = parseInt(element.dataset.time) + 1;
+                        element.dataset.time = currentTime;
+                        element.textContent = formatTime(currentTime);
+                    });
+                }, 1000);
+
+            } catch (error) {
+                document.getElementById('onlineList').innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--error-color); padding: 2rem;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <div>Error loading ATF network</div>
+                    </div>
+                `;
+                document.getElementById('totalOnlineBots').innerHTML = '<i class="fas fa-exclamation-triangle"></i>'; // Indicate error
+            }
+        }
+
+        function formatTime(seconds) {
+            const days = Math.floor(seconds / (3600 * 24));
+            const hours = Math.floor((seconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+
+            let result = '';
+            if (days > 0) result += `${days}d `;
+            if (hours > 0) result += `${hours}h `;
+            if (minutes > 0) result += `${minutes}m `;
+            result += `${secs}s`;
+
+            return result.trim();
+        }
+
+        // Initialize data
+        loadCommands();
+        loadOnlineUsers();
+
+        // Refresh online users every 30 seconds
+        setInterval(loadOnlineUsers, 30000);
+
+        // Add some extra VIP effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
